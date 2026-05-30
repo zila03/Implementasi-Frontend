@@ -218,12 +218,12 @@ const DocumentEditorPage = () => {
     let res = null;
 
     try {
-      res = await getNestedDocumentFullDetail(resId, docId);
+      res = await getDocumentDetail(docId);
       return normalizeDocumentResponse(res);
-    } catch (nestedErr) {
+    } catch (detailErr) {
       console.warn(
-        "DEBUG: getNestedDocumentFullDetail gagal, fallback ke getDocumentFullDetail:",
-        nestedErr?.response?.data || nestedErr?.message
+        "DEBUG: getDocumentDetail gagal, fallback ke getDocumentFullDetail:",
+        detailErr?.response?.data || detailErr?.message
       );
     }
 
@@ -232,12 +232,12 @@ const DocumentEditorPage = () => {
       return normalizeDocumentResponse(res);
     } catch (fullErr) {
       console.warn(
-        "DEBUG: getDocumentFullDetail gagal, fallback ke getDocumentDetail:",
+        "DEBUG: getDocumentFullDetail gagal, fallback ke nested:",
         fullErr?.response?.data || fullErr?.message
       );
     }
 
-    res = await getDocumentDetail(docId);
+    res = await getNestedDocumentFullDetail(resId, docId);
     return normalizeDocumentResponse(res);
   };
 
@@ -415,10 +415,10 @@ const DocumentEditorPage = () => {
             "";
 
           const defaultTitle = `${mappedType === "proposal"
-              ? "Proposal"
-              : mappedType === "kemajuan"
-                ? "Laporan Kemajuan"
-                : "Laporan Akhir"
+            ? "Proposal"
+            : mappedType === "kemajuan"
+              ? "Laporan Kemajuan"
+              : "Laporan Akhir"
             } - ${judulPenelitianParent}`;
 
           const mapping = {};
